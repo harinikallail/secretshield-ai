@@ -1,0 +1,24 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+dist/
+.vercel/
+
+# Local tooling and development backups
+.agents/
+*.bak
+*.backup
+
+# Test caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated security reports
+secretshield_findings.csv
+secretshield_security_report.md
