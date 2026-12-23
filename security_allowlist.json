@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "description": "Manually reviewed, content-specific security exceptions",
+  "entries": [
+    {
+      "path": "app.py",
+      "sha256": "1610c49464211e5f1a880ace070f97f7854a250dd325a3528e050ddd23dcde02",
+      "reason": "Reviewed harmless programming identifiers"
+    },
+    {
+      "path": "entropy.py",
+      "sha256": "6a2a92aca2f58fc124362b9e2fef76051a16ce32c48017ab3ad0bc09d651d8ec",
+      "reason": "Reviewed synthetic entropy example"
+    },
+    {
+      "path": "git_history_scanner.py",
+      "sha256": "6fe0f123c82dd6435597fefc80ce8abeae798ff605f7438ca63a4ec786b0f39a",
+      "reason": "Reviewed harmless programming identifiers"
+    },
+    {
+      "path": "demo/sample_code.py",
+      "sha256": "b0aeeef39e1728dda13b87c5525d76b903672ffe2ea06d55f36fe2e9ff3af303",
+      "reason": "Reviewed synthetic demonstration data"
+    },
+    {
+      "path": "demo/sample_config.js",
+      "sha256": "07c443452cc63237638021d3469140b4b16f8d5a7c49934110dd7217236f540d",
+      "reason": "Reviewed synthetic demonstration data"
+    },
+    {
+      "path": "demo/sample_entropy.py",
+      "sha256": "0ae5548dcb595f722c652ab9ce2d7f8be24f3546459bbcd37e990ec6f7efd530",
+      "reason": "Reviewed synthetic demonstration data"
+    },
+    {
+      "path": "test_ai_advisor.py",
+      "sha256": "77f71f3f9131177b05e0c53bf6147e76017da21f23bd866ea6321c63ba9a1017",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_extended_detection.py",
+      "sha256": "6b3af79dea3fde70e1d395260f6790d97d520487ddc17b99337de471229efecc",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_file_reading.py",
+      "sha256": "1ee1cec3a77a484a6d2fc41860a59503b62c91b97fac6ad8080dba8e0ad9b45c",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_git_history_scanner.py",
+      "sha256": "ce568e8e0d8311aae14ae1a22d0f96da0dd534ab3b0cd91ad759f2f455d0cdef",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_pre_commit_scanner.py",
+      "sha256": "92713b4c1734317d0f5c0be3fce57c92cd90ca8ebb33f7f45f8aedfe44ec1335",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_sanitizer.py",
+      "sha256": "87c34b60753a7d04f1c81f8126f47767df9918bd19bf11701b4f209b4bd239b5",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_scanner.py",
+      "sha256": "a4343db10042647e4d4bea49f144b14e9120c54930a258f09ddc172d631dd2ce",
+      "reason": "Reviewed synthetic test fixtures and mock data"
+    },
+    {
+      "path": "test_allowlist_integration.py",
+      "sha256": "7cb7bffb7828fc34016738e7a04cac184602bf416a0127d1cd2a7eed6579cf41",
+      "reason": "Manually reviewed integration tests containing synthetic credentials only."
+    }
+  ]
+}
