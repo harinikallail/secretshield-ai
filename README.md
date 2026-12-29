@@ -6,7 +6,27 @@ SecretShield AI is an educational cybersecurity and DevSecOps
 application that detects potential hardcoded credentials,
 identifies historical credential exposure in Git repositories,
 and generates AI-powered remediation recommendations.
+## 🚀 Live Demo
 
+[![Live Demo](https://img.shields.io/badge/Launch-SecretShield%20AI-2563eb?style=for-the-badge&logo=vercel)](https://secretshield-ai.vercel.app)
+
+**[Try SecretShield AI Live →](https://secretshield-ai.vercel.app)**
+
+Explore the application directly in your browser.
+
+- Run a sample security scan
+- Detect potential credential exposures
+- Visualize security risk levels
+- Download redacted CSV findings
+- Generate AI-powered remediation recommendations
+
+> **Privacy and access:** Browser-based scanning requires no
+> password. AI report generation requires an access password
+> and explicit consent. Only sanitized finding categories,
+> risk levels and counts are shared with Groq.
+> Use synthetic credentials for demonstration purposes.
+
+---
 ## The Problem
 
 Accidentally committing API keys, passwords and access tokens
@@ -40,7 +60,35 @@ The Python app runs locally with Streamlit and includes Git history
 scanning and pre-commit checks. The Vite app in the `vercel-app` directory
 runs scans in the browser. Its optional Vercel function sends a summary
 to Groq only when a user requests an AI report.
+## 📸 Application Preview
 
+### 1. Application Homepage
+
+Interactive browser-based credential scanning interface.
+
+![SecretShield AI Homepage](screenshots/homepage.png)
+
+### 2. Security Dashboard
+
+Visualize potential security findings and their risk distribution.
+
+![Security Dashboard](screenshots/dashboard.png)
+
+### 3. Credential Detection
+
+Review detected credentials, file locations, entropy scores
+and risk classifications with sensitive values redacted.
+
+![Credential Detection](screenshots/findings.png)
+
+### 4. AI Security Advisor
+
+Generate actionable security recommendations using
+sanitized findings and generative AI.
+
+![AI Security Advisor](screenshots/ai-report.png)
+
+---
 ## Architecture
 
 ```mermaid
