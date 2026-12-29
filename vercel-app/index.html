@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Privacy-first credential detection and AI security education.">
+
+    <title>SecretShield AI</title>
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <div class="logo">SS</div>
+            <div>
+                <h1>SecretShield AI</h1>
+                <p>Intelligent credential detection</p>
+            </div>
+        </div>
+
+        <span class="privacy-badge">
+            Local scanning
+        </span>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">AI-POWERED SECURITY</p>
+            <h2>Security Overview</h2>
+            <p>
+                Detect potential credential exposures
+                before publishing your code.
+            </p>
+        </section>
+
+        <section class="metrics">
+            <article class="metric">
+                <p>Files scanned</p>
+                <strong id="filesCount">0</strong>
+            </article>
+
+            <article class="metric">
+                <p>Potential findings</p>
+                <strong id="findingsCount">0</strong>
+            </article>
+
+            <article class="metric critical">
+                <p>Critical</p>
+                <strong id="criticalCount">0</strong>
+            </article>
+
+            <article class="metric high">
+                <p>High</p>
+                <strong id="highCount">0</strong>
+            </article>
+
+            <article class="metric medium">
+                <p>Medium</p>
+                <strong id="mediumCount">0</strong>
+            </article>
+
+            <article class="metric secure">
+                <p>Values redacted</p>
+                <strong id="redactedCount">--</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Scan source code</h2>
+
+            <p class="muted">
+                Choose files you own or have permission
+                to inspect.
+            </p>
+
+            <div class="upload-area">
+                <label for="fileInput">
+                    Choose source code files
+                </label>
+
+                <input
+                    id="fileInput"
+                    type="file"
+                    accept=".py,.js,.ts,.json,.yaml,.yml,.txt,.html,.env,.env.local,.env.example"
+                    multiple
+                >
+
+                <p class="muted">
+                    Maximum 10 files, 1 MB per file.
+                </p>
+            </div>
+
+            <div class="actions">
+                <button id="scanButton" disabled>
+                    Run security scan
+                </button>
+
+                <button id="demoButton"
+                        class="secondary" disabled>
+                    Try sample demo
+                </button>
+            </div>
+
+            <p id="status"
+               role="status"
+               aria-live="polite">
+                Scanner initialization pending.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Risk distribution</h2>
+
+            <div class="risk-row">
+                <span>Critical</span>
+                <progress id="criticalBar"
+                          max="100" value="0"></progress>
+            </div>
+
+            <div class="risk-row">
+                <span>High</span>
+                <progress id="highBar"
+                          max="100" value="0"></progress>
+            </div>
+
+            <div class="risk-row">
+                <span>Medium</span>
+                <progress id="mediumBar"
+                          max="100" value="0"></progress>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Detected credentials</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File</th>
+                            <th>Line</th>
+                            <th>Category</th>
+                            <th>Method</th>
+                            <th>Entropy</th>
+                            <th>Risk</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="findingsBody">
+                        <tr>
+                            <td colspan="7">
+                                Run a scan to view findings.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button id="downloadCsv"
+                    class="secondary" disabled>
+                Download CSV
+            </button>
+        </section>
+
+        <section class="panel">
+            <h2>AI Security Advisor</h2>
+
+            <p class="muted">
+                Generate remediation recommendations
+                using sanitized metadata only.
+            </p>
+
+            <p id="advisorStatus" class="muted" role="status">
+                Checking AI report availability…
+            </p>
+
+            <div id="advisorControls" hidden>
+                <div class="password-area">
+                    <label for="accessPassword">
+                        Access password
+                    </label>
+
+                    <input
+                        id="accessPassword"
+                        type="password"
+                        placeholder="Enter your access password"
+                        autocomplete="off"
+                        maxlength="256"
+                    >
+
+                    <p class="muted">
+                        Required only for AI report generation.
+                    </p>
+                </div>
+
+                <label class="consent">
+                    <input type="checkbox" id="aiConsent" disabled>
+                    I consent to sharing sanitized finding
+                    categories, risk levels and counts
+                    with the AI service.
+                </label>
+
+                <button id="reportButton" disabled>
+                    Generate AI security report
+                </button>
+
+                <div id="reportOutput"
+                     aria-live="polite"></div>
+
+                <button id="downloadReport"
+                        class="secondary" disabled>
+                    Download report
+                </button>
+            </div>
+        </section>
+
+        <section class="notice">
+            <strong>Important:</strong>
+            Findings represent potential security issues.
+            No findings does not guarantee that your
+            source code is free of credentials.
+        </section>
+    </main>
+
+    <footer>
+        SecretShield AI | Built by Harini Valson
+        | Educational security project
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

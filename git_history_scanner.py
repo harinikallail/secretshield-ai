@@ -3,6 +3,7 @@ import subprocess
 from pathlib import Path, PurePosixPath
 
 from scanner import scan_text
+from security_allowlist import is_environment_file
 from file_discovery import (
     SUPPORTED_EXTENSIONS,
     EXCLUDED_DIRECTORIES,
@@ -79,7 +80,10 @@ def scan_git_history(repo_path):
             ):
                 continue
 
-            if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
+            if (
+                path.suffix.lower() not in SUPPORTED_EXTENSIONS
+                and not is_environment_file(path)
+            ):
                 continue
 
             if snapshots_scanned + skipped >= MAX_SNAPSHOTS:
@@ -127,9 +131,13 @@ def scan_git_history(repo_path):
 
 
 if __name__ == "__main__":
-    lab = Path.home() / "Desktop" / "secretshield-history-lab"
+    import argparse
 
-    result = scan_git_history(lab)
+    parser = argparse.ArgumentParser(description="Scan a local repository's Git history.")
+    parser.add_argument("repo", nargs="?", default=".")
+    args = parser.parse_args()
+
+    result = scan_git_history(args.repo)
 
     print("SecretShield AI - Git History Scanner")
     print("-" * 40)

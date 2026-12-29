@@ -2,9 +2,10 @@ import re
 import os
 import stat
 import warnings
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from file_discovery import discover_files, MAX_FILE_SIZE
 from entropy import calculate_entropy
+from security_allowlist import is_environment_file
 
 
 pattern = re.compile(
@@ -17,11 +18,24 @@ string_pattern = re.compile(
     r'["\']([A-Za-z0-9_-]{16,})["\']'
 )
 
+plain_config_pattern = re.compile(
+    r'^[ \t]*(?:export[ \t]+)?(\w*(?:api[_-]?key|password|token|secret)\w*)'
+    r'[ \t]*[:=][ \t]*([^\s\'"${\[|>#][^\s#]*)(?:[ \t]+#.*)?[ \t]*$',
+    re.IGNORECASE
+)
+svg_reference_pattern = re.compile(r'(?<=\s)(?:result|in2?)=(["\'])([\w-]+)\1')
+PNG_HEADER = bytes.fromhex("89504e470d0a1a0a0000000d49484452")
+PNG_END = bytes.fromhex("0000000049454e44ae426082")
+
 ENTROPY_THRESHOLD = 3.5
 
 
 def scan_text(text, filename):
     findings = []
+    path = PurePosixPath(str(filename))
+    scan_plain_config = (
+        is_environment_file(path) or path.suffix.lower() in {".yaml", ".yml"}
+    )
 
     for line_number, line in enumerate(
         text.splitlines(), start=1
@@ -29,7 +43,16 @@ def scan_text(text, filename):
 
         matched_spans = []
 
-        for match in pattern.finditer(line):
+        matches = list(pattern.finditer(line))
+        if scan_plain_config and not matches:
+            plain_match = plain_config_pattern.fullmatch(line)
+            if (
+                plain_match
+                and plain_match.group(2).lower() not in {"true", "false", "null", "~"}
+            ):
+                matches.append(plain_match)
+
+        for match in matches:
             value = match.group(2)
             matched_spans.append(match.span(2))
 
@@ -42,10 +65,23 @@ def scan_text(text, filename):
                 "value": "[REDACTED]"
             })
 
+        if path.suffix.lower() == ".svg":
+            matched_spans.extend(
+                match.span(2) for match in svg_reference_pattern.finditer(line)
+            )
+
         for match in string_pattern.finditer(line):
             value = match.group(1)
 
             if match.span(1) in matched_spans:
+                continue
+
+            # Package names and metadata keys are labels in npm's lockfile.
+            if (
+                path.name == "package-lock.json"
+                and not line[:match.start()].strip()
+                and line[match.end():].lstrip().startswith(":")
+            ):
                 continue
 
             score = calculate_entropy(value)
@@ -62,6 +98,16 @@ def scan_text(text, filename):
 
     return findings
 
+
+def scan_git_blob(content, filename):
+    if (
+        PurePosixPath(filename).suffix.lower() == ".png"
+        and content.startswith(PNG_HEADER)
+        and content.endswith(PNG_END)
+    ):
+        return None
+
+    return scan_text(content.decode("utf-8"), filename)
 
 
 def scan_file(file_path):
