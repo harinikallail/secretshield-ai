@@ -4,7 +4,7 @@ import sys
 
 from pathlib import PurePosixPath
 
-from scanner import scan_text
+from scanner import scan_git_blob
 from security_allowlist import (
     parse_allowlist,
     is_allowlisted,
@@ -55,6 +55,7 @@ def scan_repository():
         raise ValueError("Repository file limit exceeded.")
 
     scanned = 0
+    skipped = 0
     exceptions = 0
     findings = []
 
@@ -97,17 +98,18 @@ def scan_repository():
             exceptions += 1
             continue
 
-        text = content.decode("utf-8")
+        file_findings = scan_git_blob(content, filename)
+        if file_findings is None:
+            skipped += 1
+            continue
 
-        findings.extend(
-            scan_text(text, filename)
-        )
-
+        findings.extend(file_findings)
         scanned += 1
 
     return {
         "files_inspected": len(entries),
         "files_scanned": scanned,
+        "files_skipped": skipped,
         "files_allowlisted": exceptions,
         "findings": findings
     }
@@ -128,6 +130,7 @@ def main():
     print("Trusted baseline: VERIFIED")
     print("Committed files inspected:", result["files_inspected"])
     print("Files scanned:", result["files_scanned"])
+    print("Binary PNG files skipped:", result["files_skipped"])
     print("Reviewed exceptions:", result["files_allowlisted"])
     print("Potential findings:", len(result["findings"]))
 

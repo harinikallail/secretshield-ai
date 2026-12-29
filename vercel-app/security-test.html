@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecretShield Security Tests</title>
+</head>
+<body style="background:#0f172a;color:white;padding:40px;font-family:Arial">
+
+<h1>SecretShield AI — Security Tests</h1>
+
+<pre id="results">Running tests...</pre>
+
+<script type="module">
+import { renderSafeMarkdown } from "./src/reportRenderer.js";
+
+const tests = [
+    ["Headings preserved",
+        "## Security Report", "h2", true],
+
+    ["Bold text preserved",
+        "**Important**", "strong", true],
+
+    ["Scripts removed",
+        "<scr" + "ipt>TEST</scr" + "ipt>",
+        "script", false],
+
+    ["Images removed",
+        '<img src="https://example.invalid/test.png">',
+        "img", false],
+
+    ["Links removed",
+        "[Test](https://example.invalid)",
+        "a", false],
+
+    ["Event handlers removed",
+        '<p onclick="console.log(1)">Test</p>',
+        "[onclick]", false],
+
+    ["Frames removed",
+        "<iframe></iframe>",
+        "iframe", false],
+
+    ["Styles removed",
+        '<p style="color:red">Test</p>',
+        "[style]", false]
+];
+
+let passed = 0;
+const results = [];
+
+for (const [name, input, selector, expected] of tests) {
+    const template = document.createElement("template");
+
+    template.innerHTML = renderSafeMarkdown(input);
+
+    const exists =
+        template.content.querySelector(selector) !== null;
+
+    const success = exists === expected;
+
+    if (success) passed++;
+
+    results.push(
+        `${success ? "PASS" : "FAIL"} - ${name}`
+    );
+}
+
+results.push("");
+results.push(`Tests passed: ${passed}/${tests.length}`);
+
+document.getElementById("results").textContent =
+    results.join("\n");
+</script>
+
+</body>
+</html>

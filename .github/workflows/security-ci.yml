@@ -36,5 +36,23 @@ jobs:
       - name: Verify dependencies
         run: python -m pip check
 
-      - name: Run automated tests
+      - name: Run Python tests
         run: python -m unittest discover -v
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+
+      - name: Install browser app dependencies
+        working-directory: vercel-app
+        run: npm ci
+
+      - name: Run browser app tests
+        working-directory: vercel-app
+        run: npm test
+
+      - name: Build the browser app
+        working-directory: vercel-app
+        run: npm run build

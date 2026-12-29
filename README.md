@@ -33,7 +33,13 @@ security controls and Generative AI to address these risks.
 - SHA-256-based reviewed security exceptions
 - Automated repository security scanning
 - GitHub Actions CI configuration
-- 93 automated tests
+- Automated Python and JavaScript tests
+- Browser-based scanner and redacted CSV export
+
+The Python app runs locally with Streamlit and includes Git history
+scanning and pre-commit checks. The Vite app in the `vercel-app` directory
+runs scans in the browser. Its optional Vercel function sends a summary
+to Groq only when a user requests an AI report.
 
 ## Architecture
 
@@ -96,12 +102,14 @@ The detection engine operates independently of the LLM.
 
 ## Privacy and Security
 
-- Source code scanning occurs locally.
+- With the recommended local Streamlit setup, scans run on your machine.
+- In the web app, file contents stay in your browser.
 - Detected credential values are redacted.
 - Raw source code and credentials are not sent to the LLM.
 - Filenames are excluded from AI requests.
 - AI report generation requires user consent.
-- Local environment files are excluded from ordinary discovery.
+- Local environment files are excluded from ordinary folder discovery.
+- Git history scanning checks committed environment files and redacts findings.
 - File size and file count limits are enforced.
 - Symbolic links are excluded from ordinary discovery.
 - Demo credentials are synthetic and non-functional.
@@ -110,8 +118,6 @@ Local findings and exported CSV reports may contain
 sensitive filenames.
 
 ## Installation
-
-After the repository is published:
 
 ```bash
 git clone https://github.com/harinikallail/secretshield-ai.git
@@ -159,10 +165,16 @@ permission to inspect.
 ## Git History Scanning
 
 Examines reachable Git commits and supported historical
-file snapshots within configured scanning limits.
+file snapshots within configured scanning limits. This includes committed
+environment files such as `.env` and `.env.local`. Both scanners recognize
+simple unquoted assignments in environment and YAML files.
 
 Historical findings include commit identifiers and
 redacted credential values.
+
+~~~bash
+python git_history_scanner.py /path/to/repo
+~~~
 
 ## Pre-Commit Protection
 
@@ -195,28 +207,67 @@ Allowlist changes require a separate security review.
 python -m unittest discover -v
 ```
 
-The current test suite contains 93 automated tests covering
-detection, redaction, sanitization, file handling, Git history,
-staged content, reviewed exceptions and CI.
+The Python tests cover detection, redaction, sanitization, file handling,
+Git history, staged content, reviewed exceptions and CI.
 
-AI integration tests use mocked API requests.
+Use Node.js 26 for the browser app tests and build.
+
+~~~bash
+cd vercel-app
+npm ci
+npm test
+npm run build
+~~~
+
+Tests do not use live Groq credentials.
 
 ## Continuous Integration
 
 GitHub Actions is configured to perform:
 
-1. Repository checkout
-2. Python environment setup
-3. Committed-file security scanning
-4. Dependency installation
-5. Dependency verification
-6. Automated regression testing
+The workflow scans committed files, verifies Python dependencies, runs
+the Python and JavaScript test suites, and builds the browser app.
+The security scanner reports PNG images separately. It still scans values
+in npm lockfiles and SVG text while ignoring lockfile key names and SVG
+filter references for entropy detection.
 
 Run the committed-file scanner locally:
 
 ```bash
 python ci_scanner.py
 ```
+
+## Browser Demo and Vercel
+
+From `vercel-app`, run `npm ci` and `npm run dev` to try the browser demo.
+The browser handles the sample scan, file scans, and redacted CSV export.
+Git history and pre-commit tools are available through Python.
+
+Before pushing, stage the intended project files and run
+`python pre_commit_scanner.py .` from the repository root. Keep
+local environment files, Vercel metadata, dependencies, and build output
+out of the staged changes. Push the feature branch and open a pull request
+after the staged scan and local tests pass.
+
+When you are ready for the first deployment, connect the GitHub
+repository in Vercel. Set the Root Directory to `vercel-app`, select Vite,
+and use Node.js 26. The default build runs `npm run build` and publishes
+the `dist` directory. Vercel's first deployment can target Production.
+Keep AI reports disabled for the first deploy. Before merging a release
+pull request, check the sample scan, a synthetic file, and its CSV
+download in a Vercel preview.
+
+Browser AI reports are off unless `AI_REPORTS_ENABLED` is set to `true` alongside
+`APP_PASSWORD` and `GROQ_API_KEY` in the Vercel environment you intend to use.
+Before enabling reports, publish a Vercel Firewall rule that rate-limits
+POST requests to `/api/report` by IP, for example five requests per minute.
+Store the Groq key and a strong, unique access password as server-side
+secrets. Leave the `VITE_` prefix off these settings. Use synthetic data to
+check report generation and the rate-limit response before enabling reports
+in Production.
+
+[Vercel build settings](https://vercel.com/docs/builds/configure-a-build) ·
+[Vercel Firewall rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
 
 ## Limitations
 
@@ -241,14 +292,9 @@ immediately. Removing it from source code is insufficient.
 
 ## Development Status
 
-- Local Python application: Complete
-- Streamlit dashboard: Complete
-- Git history scanning: Complete
-- Local pre-commit integration: Complete
-- Automated tests: 93 passed locally
-- Local CI security scan: Passed
-- GitHub Actions execution: Pending publication
-- Browser-based public demo: Planned
+- The Python app includes local scanning, Git history checks, and a Streamlit dashboard.
+- The browser app is available in the `vercel-app` directory for local development.
+- The release workflow runs the security scan, Python tests, JavaScript tests, and Vite build.
 
 ## Author
 

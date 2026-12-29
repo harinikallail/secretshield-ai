@@ -1,0 +1,631 @@
+:root {
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    color-scheme: dark;
+
+    --background: #0b1120;
+    --panel: #141e30;
+    --border: #263247;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --red: #f87171;
+    --orange: #fb923c;
+    --yellow: #facc15;
+    --purple: #a78bfa;
+
+    color: var(--text);
+    background: var(--background);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 5%;
+    background: #101827;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #153d38;
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.brand h1 {
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.privacy-badge {
+    color: var(--green);
+    background: #12352e;
+    border: 1px solid #235c4d;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 36px 24px;
+}
+
+.hero {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.hero > p:last-child {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.metric {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.metric p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.metric strong {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.critical strong {
+    color: var(--red);
+}
+
+.high strong {
+    color: var(--orange);
+}
+
+.medium strong {
+    color: var(--yellow);
+}
+
+.secure strong {
+    color: var(--green);
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 24px;
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 32px 20px;
+    margin: 22px 0;
+    background: #0f172a;
+    border: 2px dashed #475569;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.upload-area label {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+input[type="file"] {
+    max-width: 100%;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+input::file-selector-button {
+    background: #263247;
+    color: var(--text);
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: #047857;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #059669;
+}
+
+button.secondary {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #334155;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 4px;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.risk-row {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+progress {
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #263247;
+}
+
+progress::-webkit-progress-bar {
+    background: #263247;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+    background: var(--green);
+    border-radius: 20px;
+}
+
+#criticalBar {
+    accent-color: var(--red);
+}
+
+#highBar {
+    accent-color: var(--orange);
+}
+
+#mediumBar {
+    accent-color: var(--yellow);
+}
+
+#criticalBar::-webkit-progress-value {
+    background: var(--red);
+}
+
+#highBar::-webkit-progress-value {
+    background: var(--orange);
+}
+
+#mediumBar::-webkit-progress-value {
+    background: var(--yellow);
+}
+
+#criticalBar::-moz-progress-bar {
+    background: var(--red);
+}
+
+#highBar::-moz-progress-bar {
+    background: var(--orange);
+}
+
+#mediumBar::-moz-progress-bar {
+    background: var(--yellow);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #0f172a;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #192438;
+}
+
+.risk-critical {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.risk-high {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.risk-medium {
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.redacted {
+    color: var(--green);
+    font-family: monospace;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.consent input {
+    accent-color: var(--green);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+#reportButton {
+    background: #6d28d9;
+}
+
+#reportButton:hover:not(:disabled) {
+    background: #7c3aed;
+}
+
+#reportOutput {
+    margin: 20px 0;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    background: #292416;
+    color: #fde68a;
+    border: 1px solid #57461f;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+}
+
+@media (max-width: 1100px) {
+    .metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .container {
+        padding: 24px 16px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .metric {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+}
+
+.password-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.password-area label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#accessPassword {
+    width: 100%;
+    max-width: 420px;
+    padding: 13px 16px;
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid #475569;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+}
+
+#accessPassword::placeholder {
+    color: var(--muted);
+}
+
+#reportOutput:not(:empty) {
+    margin-top: 24px;
+    margin-bottom: 20px;
+    padding: 24px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#reportOutput:empty {
+    display: none;
+}
+
+/* AI security report formatting */
+
+#reportOutput {
+    white-space: normal;
+    overflow-x: auto;
+}
+
+#reportOutput h1,
+#reportOutput h2,
+#reportOutput h3 {
+    color: #e2e8f0;
+    margin-top: 28px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+#reportOutput h1 {
+    font-size: 24px;
+}
+
+#reportOutput h2 {
+    font-size: 20px;
+}
+
+#reportOutput h3 {
+    font-size: 17px;
+}
+
+#reportOutput p {
+    margin: 12px 0;
+    color: #cbd5e1;
+}
+
+#reportOutput strong {
+    color: #f1f5f9;
+}
+
+#reportOutput ul,
+#reportOutput ol {
+    padding-left: 24px;
+    margin: 14px 0;
+}
+
+#reportOutput li {
+    margin: 8px 0;
+}
+
+#reportOutput table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+#reportOutput th,
+#reportOutput td {
+    padding: 12px;
+    border: 1px solid #334155;
+    text-align: left;
+    vertical-align: top;
+}
+
+#reportOutput th {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+#reportOutput code {
+    background: #1e293b;
+    color: #5eead4;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+#reportOutput pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#reportOutput hr {
+    border: 0;
+    border-top: 1px solid #334155;
+    margin: 28px 0;
+}
+
+/* Compact AI report spacing */
+
+#reportOutput:not(:empty) {
+    white-space: normal;
+    line-height: 1.65;
+}
+
+#reportOutput ul,
+#reportOutput ol {
+    margin: 10px 0;
+    padding-left: 24px;
+}
+
+#reportOutput li {
+    margin: 6px 0;
+    padding: 0;
+    line-height: 1.65;
+}
+
+#reportOutput li p {
+    margin: 4px 0;
+}
+
+#reportOutput li ul,
+#reportOutput li ol {
+    margin: 6px 0;
+}
+
+#reportOutput pre {
+    white-space: pre-wrap;
+}

@@ -3,7 +3,7 @@ import sys
 
 from pathlib import Path, PurePosixPath
 
-from scanner import scan_text
+from scanner import scan_git_blob
 from security_allowlist import (
     parse_allowlist,
     is_allowlisted,
@@ -130,7 +130,7 @@ def scan_staged_files(repo_path):
             continue
 
         if (
-            path.suffix.lower() not in SUPPORTED_EXTENSIONS
+            path.suffix.lower() not in SUPPORTED_EXTENSIONS | {".svg", ".png"}
             and path.name != ".env.example"
         ):
             skipped += 1
@@ -163,12 +163,12 @@ def scan_staged_files(repo_path):
             allowlisted += 1
             continue
 
-        content = raw_content.decode("utf-8")
+        file_findings = scan_git_blob(raw_content, filename)
+        if file_findings is None:
+            skipped += 1
+            continue
 
-        findings.extend(
-            scan_text(content, filename)
-        )
-
+        findings.extend(file_findings)
         scanned += 1
 
     return {
